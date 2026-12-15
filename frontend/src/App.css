@@ -1,0 +1,75 @@
+:root {
+  --red: #e23744;
+  --ink: #1c1c1c;
+  --muted: #696969;
+  --line: #ececec;
+  --bg: #fafafa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.app { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+
+.header h1 { margin: 0; color: var(--red); font-size: 1.8rem; }
+.header p { margin: 4px 0 20px; color: var(--muted); }
+code { background: #f1f1f1; padding: 1px 6px; border-radius: 4px; }
+
+.controls {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.controls label { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+select {
+  padding: 6px 10px; border: 1px solid var(--line);
+  border-radius: 8px; background: #fff; font-size: 0.95rem;
+}
+.query {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.8rem; color: var(--muted);
+  background: #fff; border: 1px dashed #ddd; padding: 6px 10px; border-radius: 8px;
+}
+
+.error {
+  background: #fdecee; color: #a1121f;
+  padding: 10px 14px; border-radius: 8px; margin-bottom: 12px;
+}
+
+.table-wrap {
+  overflow-x: auto; background: #fff;
+  border: 1px solid var(--line); border-radius: 12px;
+}
+table { width: 100%; border-collapse: collapse; min-width: 640px; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: #fff5f5; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--red); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fffafa; }
+td.center { text-align: center; color: var(--muted); padding: 28px; }
+
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 600; background: #eee; color: #444;
+}
+.badge.delivered { background: #e4f6ea; color: #1a7a3e; }
+.badge.preparing { background: #fff3dc; color: #a56a00; }
+.badge.out-for-delivery { background: #e3f0ff; color: #1b5fb8; }
+.badge.cancelled { background: #fdecee; color: #a1121f; }
+
+.pager {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  justify-content: center; align-items: center; margin-top: 18px;
+}
+.pager button {
+  padding: 8px 16px; border: 1px solid var(--red); background: var(--red);
+  color: #fff; border-radius: 8px; font-size: 0.9rem; cursor: pointer;
+}
+.pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+.pager button:not(:disabled):hover { filter: brightness(0.92); }
+.page { font-weight: 600; min-width: 80px; text-align: center; }
