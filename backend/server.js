@@ -50,7 +50,12 @@ app.get("/", (req, res) => {
 app.get("/api/orders", async (req, res) => {
   const { offset, limit } = resolvePagination(req.query);
   try {
-    const [rows] = await pool.query("SELECT * FROM orders LIMIT ? OFFSET ?", [limit, offset]);
+    // Keep pagination deterministic so rows never move between pages as the
+    // database chooses a different query plan. Newest orders appear first.
+    const [rows] = await pool.query(
+      "SELECT * FROM orders ORDER BY id DESC LIMIT ? OFFSET ?",
+      [limit, offset]
+    );
     res.status(200).json(rows); // plain array of records, structure unchanged
   } catch (err) {
     console.error("DB error:", err.message);
